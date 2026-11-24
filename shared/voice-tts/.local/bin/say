@@ -6,7 +6,7 @@ first sentence and then runs several times faster than playback, so splitting
 the text lets the voice start while the rest is still being synthesised. Feed it
 an artifact and it reads the prose, skipping what cannot be spoken.
 
-    say "Robin, the tests pass."
+    say "the tests pass."
     cat note.md | say
     say --voice bm_george --speed 1.1 "Slower is not always clearer."
     say --out /tmp/reply.wav --no-play "Write to a file instead."
@@ -30,7 +30,12 @@ at most one per cause every 30 s, and a success stays quiet. The notification
 ends with the doctor's line for that cause, so it says what to look at.
 
 `say --doctor` checks the chain once, in order, one line each, and stops at the
-first class that fails: service, token, sink, tools, watcher, config, rules.
+first class that fails: service, token, sink, stream, tools, watcher, config, rules.
+The stream class reads `application.name:pw-cat` from WirePlumber's
+`stream-properties`: a stored channel volume below 0.5, or `mute`, fails it, because
+WirePlumber gives that value to every later `pw-cat` stream and speech goes silent
+while every other check stays green. `say --doctor --fix` resets it through a
+silent `pw-cat` stream and `wpctl`. A missing file or entry is ok.
 
 One voice at a time. A plain `say` is the user lane: it ends whatever speaks.
 `say --lane auto` (a chat reply) waits its turn, holds while dictation records,
@@ -365,6 +370,86 @@ def check_sink() -> tuple[bool, str]:
     return False, f"default sink {name} is not among the sinks"
 
 
+STREAM_MIN = 0.5
+STREAM_KEY = "application.name:pw-cat="
+
+
+def stream_state_file() -> Path:
+    base = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
+    return Path(base) / "wireplumber" / "stream-properties"
+
+
+def read_stream_entry() -> dict | None:
+    """WirePlumber's stored entry for `pw-cat` output streams, or None."""
+    try:
+        text = stream_state_file().read_text()
+    except OSError:
+        return None
+    for line in text.splitlines():
+        head, sep, body = line.partition("=")
+        if sep and head.endswith(STREAM_KEY[:-1]) and head.startswith("Output/"):
+            try:
+                return json.loads(body)
+            except ValueError:
+                return None
+    return None
+
+
+def check_stream() -> tuple[bool, str]:
+    entry = read_stream_entry()
+    if entry is None:
+        return True, f"no stored pw-cat entry in {stream_state_file()}"
+    vols = [v for v in entry.get("channelVolumes") or [] if isinstance(v, (int, float))]
+    if not vols and isinstance(entry.get("volume"), (int, float)):
+        vols = [entry["volume"]]
+    low = min(vols) if vols else 1.0
+    if entry.get("mute") is True:
+        return False, "pw-cat stored muted, run say --doctor --fix"
+    if low < STREAM_MIN:
+        return False, f"pw-cat stored at {low:.6g}, run say --doctor --fix"
+    return True, f"pw-cat stored at {low:.6g}"
+
+
+def fix_stream() -> bool:
+    """Reset the stored `pw-cat` volume: open a silent stream, then set it through wpctl."""
+    try:
+        player = subprocess.Popen(
+            ["pw-cat", "--playback", "--raw", "--rate", "48000", "--channels", "1",
+             "--format", "s16", "-"], stdin=subprocess.PIPE,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        return False
+    try:
+        player.stdin.write(b"\x00\x00" * 4800)
+        player.stdin.flush()
+        node = None
+        for _ in range(30):
+            out = subprocess.run(["wpctl", "status"], capture_output=True, text=True,
+                                 timeout=5).stdout
+            m = re.search(r"^[^\w\n]*(\d+)\.\s+pw-cat\b", out, re.M)
+            if m:
+                node = m.group(1)
+                break
+            time.sleep(0.1)
+        if node is None:
+            return False
+        a = subprocess.run(["wpctl", "set-volume", node, "1.0"], timeout=5)
+        b = subprocess.run(["wpctl", "set-mute", node, "0"], timeout=5)
+        return a.returncode == 0 and b.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+    finally:
+        try:
+            player.stdin.close()
+        except OSError:
+            pass
+        player.terminate()
+        try:
+            player.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            player.kill()
+
+
 def check_tools() -> tuple[bool, str]:
     tools = ("pw-cat", "wl-paste", "notify-send")
     missing = [t for t in tools if not shutil.which(t)]
@@ -434,7 +519,7 @@ def doctor_line(cause: str, url: str, token: str) -> str:
     return f"{'ok  ' if ok else 'FAIL'} {name}: {detail}"
 
 
-def doctor(url: str, token: str) -> int:
+def doctor(url: str, token: str, fix: bool = False) -> int:
     """Run the check classes in order; stop at the first class that fails.
 
     WHY. A dead key press says only that something is wrong. The chain has seven
@@ -444,11 +529,18 @@ def doctor(url: str, token: str) -> int:
     """
     checks = (("service", lambda: check_service(url, token)),
               ("token", lambda: check_token(url, token)),
-              ("sink", check_sink), ("tools", check_tools),
+              ("sink", check_sink), ("stream", check_stream), ("tools", check_tools),
               ("watcher", check_watcher), ("config", check_config),
               ("rules", check_rules))
     for name, run in checks:
         ok, detail = run()
+        if not ok and fix and name == "stream":
+            print(f"FAIL {name}: {detail}")
+            if fix_stream():
+                ok, detail = run()
+                detail = f"reset: {detail}"
+            else:
+                detail = "fix failed (no pw-cat stream or wpctl error)"
         print(f"{'ok  ' if ok else 'FAIL'} {name}: {detail}")
         if not ok:
             return 1
@@ -1195,8 +1287,10 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--notify", action="store_true",
                     help="also report a failure as a desktop notification (for key binds)")
     ap.add_argument("--doctor", action="store_true",
-                    help="check the service, token, sink, tools, watcher, config and rules; "
+                    help="check the service, token, sink, stream, tools, watcher, config and rules; "
                          "exit 1 on the first failure")
+    ap.add_argument("--fix", action="store_true",
+                    help="with --doctor, reset a muted or lowered pw-cat stream volume")
     ap.add_argument("--stats", nargs="?", type=float, const=0, metavar="DAYS",
                     help="summarise the usage log (the last DAYS days, else all) and exit")
     ap.add_argument("--verbose", "-v", action="store_true", help="print per-sentence timing")
@@ -1241,7 +1335,7 @@ def main(argv: list[str]) -> int:
     args.spoken_form = args.spoken_form or form or DEFAULT_SPOKEN_FORM
 
     if args.doctor:
-        return doctor(url, token)
+        return doctor(url, token, args.fix)
 
     if args.voices:
         req = urllib.request.Request(
