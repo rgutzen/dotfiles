@@ -34,9 +34,9 @@ hl.unbind("SUPER + SHIFT + ALT + E")
 o.bind("SUPER + ALT + P", "herdr personal", "xdg-terminal-exec herdr-session personal")
 o.bind("SUPER + ALT + W", "herdr work", "xdg-terminal-exec herdr-session work")
 
--- voxtype: one hotkey; herdr-voice turns a leading "herdr <verb>" into a command.
--- voice-record stops any speech first, so the microphone hears the room.
-o.bind("SUPER + SHIFT + L", "Dictate", "voice-record")
+-- voxtype: one hotkey; stt-herdr turns a leading "herdr <verb>" into a command.
+-- stt-record stops any speech first, so the microphone hears the room.
+o.bind("SUPER + SHIFT + L", "Dictate", "stt-record")
 
 -- speech out: speak the selection, same key stops playback (voice-out V2).
 o.rebind("SUPER + ALT + L", "Speak selection", "speak-selection")
@@ -48,4 +48,4 @@ o.bind("CTRL + ALT + SPACE", "Speak selection", "speak-selection")
 -- speech out: freeze where it is, press again to continue.
 o.bind("SUPER + ALT + M", "Pause speech", "say --toggle-pause")
 -- speech out: one global mute; stops every lane, chat replies stay silent until pressed again (voice-out C5).
-o.bind("SUPER + ALT + J", "Mute speech", "voice-mute")
+o.bind("SUPER + ALT + J", "Mute speech", "tts-mute")

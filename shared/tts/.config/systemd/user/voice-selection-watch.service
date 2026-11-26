@@ -1,12 +1,12 @@
 [Unit]
 Description=voice-tts selection recency — when the primary selection and the clipboard last changed
-Documentation=file:%h/.local/bin/voice-selection-watch
+Documentation=file:%h/.local/bin/tts-selection-watch
 PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=%h/.local/bin/voice-selection-watch
+ExecStart=%h/.local/bin/tts-selection-watch
 Restart=always
 RestartSec=2
 # Idle almost always; whatever it does must never compete with the session.

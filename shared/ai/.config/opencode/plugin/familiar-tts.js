@@ -1,9 +1,9 @@
-// familiar-voice -- speech in an opencode session (voice-out C6).
+// familiar-tts -- speech in an opencode session (voice-out C6).
 //
 // OFF BY DEFAULT, PER SESSION. `/voice [on|off|toggle|status]` runs
-// `voice-reply` (dotfiles: voice-tts), which keeps the flag; this plugin only
+// `tts-reply` (engine/interface/tts), which keeps the flag; this plugin only
 // forwards events to it. `session.idle` pipes the finished reply's text to
-// `voice-reply speak`, a new user message cancels the speech in progress.
+// `tts-reply speak`, a new user message cancels the speech in progress.
 // Every hook swallows its errors: a voice fault must never break the session.
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -13,11 +13,11 @@ const flag = (id) =>
   path.join(process.env.XDG_RUNTIME_DIR || "/tmp", "voice-tts", "sessions",
             `opencode-${String(id).replace(/[^A-Za-z0-9._-]/g, "_")}.on`);
 
-// Run voice-reply, optionally feeding stdin; resolves with its stdout, never rejects.
+// Run tts-reply, optionally feeding stdin; resolves with its stdout, never rejects.
 const reply = (cmd, id, input = "") =>
   new Promise((resolve) => {
     try {
-      const p = spawn("voice-reply", [cmd, "--harness", "opencode", "--session", String(id)],
+      const p = spawn("tts-reply", [cmd, "--harness", "opencode", "--session", String(id)],
                       { stdio: ["pipe", "pipe", "ignore"] });
       let out = "";
       p.stdout.on("data", (d) => (out += d));
@@ -51,7 +51,7 @@ export const FamiliarVoice = async ({ client }) => ({
         : "usage: /voice on|off|toggle|status";
       output.parts = [{
         type: "text",
-        text: `Reply with exactly one word, "ok". Do nothing else. (Voice: ${state || "voice-reply failed"}.)`,
+        text: `Reply with exactly one word, "ok". Do nothing else. (Voice: ${state || "tts-reply failed"}.)`,
       }];
     } catch { /* leave the command as it is */ }
   },

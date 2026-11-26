@@ -28,7 +28,7 @@ shared/ai/.pi/agent/extensions/familiar-guard/index.ts	home-path	1	public before
 shared/ai/.pi/agent/extensions/familiar-loadout/index.ts	home-path	1	public before the gate (2026-11-01)
 shared/ai/.pi/agent/extensions/familiar-remote/index.ts	home-path	1	public before the gate (2026-11-01)
 shared/ai/.pi/agent/extensions/familiar-trigger/index.ts	home-path	1	public before the gate (2026-11-01)
-shared/ai/.pi/agent/extensions/familiar-voice/index.ts	home-path	1	public before the gate (2026-11-01)
+shared/ai/.pi/agent/extensions/familiar-tts/index.ts	home-path	1	public before the gate (2026-11-01)
 shared/ai/.pi/agent/extensions/provider-aliases.ts	venture-name	2	public before the gate (2026-11-01)
 shared/bin/.local/bin/nyu-vpn	email	1	public before the gate (2026-11-01)
 shared/bin/.local/bin/nyu-vpn	institution-name	8	public before the gate (2026-11-01)
@@ -46,7 +46,7 @@ shared/systemd/.config/systemd/user/pazras-archive-flush.path	device-name	3	publ
 shared/systemd/.config/systemd/user/pazras-archive-flush.service	device-name	1	public before the gate (2026-11-01)
 shared/theme/schemes/base16/thrifted-rug.yaml	person-name	1	public before the gate (2026-11-01)
 shared/theme/schemes/base24/thrifted-rug.yaml	person-name	1	public before the gate (2026-11-01)
-shared/voice-tts/.local/bin/say	person-name	1	public before the gate (2026-11-01)
+
 ubuntu/bash/.config/bash/rc.d/15-ubuntu.sh	home-path	2	public before the gate (2026-11-01)
 wayland/hypr/.config/autostart/Proton Mail Bridge.desktop	provider-name	1	public before the gate (2026-11-01)
 x11/i3/.config/i3/colors.config	person-name	1	public before the gate (2026-11-01)

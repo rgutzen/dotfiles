@@ -104,7 +104,7 @@ pre_type_delay_ms = 0
 # On any failure (timeout, error), falls back to original transcription.
 #
 [output.post_process]
-command = "herdr-voice"
+command = "stt-herdr"
 timeout_ms = 5000
 # Default is to type the raw transcript when the command prints nothing, which
 # would type every spoken herdr command. Off: empty stdout drops the transcript.

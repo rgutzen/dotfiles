@@ -14,7 +14,7 @@ set -euo pipefail
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DOTFILES"
 
-# --voice is a switch beside the mode, not a mode: it runs voice-tts-setup, which
+# --voice is a switch beside the mode, not a mode: it runs tts-setup, which
 # downloads 338 MB, so a plain re-run never does. A second mode is refused, not
 # resolved: `--dry-run --delete` must never become a real unstow.
 MODE=install
@@ -159,7 +159,7 @@ echo "▸ session:  $SESSION"
 echo "▸ os:       ${OS_TIER:-(unrecognised — OS tier skipped)}"
 echo
 
-stow_tier shared "$DOTFILES/shared" bash zsh git conda gtk systemd ai inbox-zero proton bin starship easyeffects herdr nvim lazygit voxtype voice-tts wireplumber
+stow_tier shared "$DOTFILES/shared" bash zsh git conda gtk systemd ai inbox-zero proton bin starship easyeffects herdr nvim lazygit stt tts wireplumber
 stow_tier "$SESSION" "$DOTFILES/$SESSION" "${SESSION_PKGS[@]}"
 [[ -n "$OS_TIER" ]] && stow_tier "$OS_TIER" "$DOTFILES/$OS_TIER" "${OS_PKGS[@]}"
 
@@ -231,10 +231,10 @@ echo
 echo "── voice ──"
 # Voxtype writes its own config.toml (seen at the 2026-10-24 daemon start: a
 # whole-file serialisation, comments reordered, a .bak beside it), so
-# shared/voxtype/.stow-local-ignore keeps it out of stow — a symlink would
+# shared/stt/.stow-local-ignore keeps it out of stow — a symlink would
 # write that serialisation into this public repository. The tracked file is the
 # seed, applied only where the machine has none.
-VOXTYPE_SEED="$DOTFILES/shared/voxtype/.config/voxtype/config.toml"
+VOXTYPE_SEED="$DOTFILES/shared/stt/.config/voxtype/config.toml"
 VOXTYPE_CONF="$HOME/.config/voxtype/config.toml"
 if [[ -f "$VOXTYPE_SEED" && ! -e "$VOXTYPE_CONF" ]]; then
     mkdir -p "$(dirname "$VOXTYPE_CONF")"
@@ -247,16 +247,16 @@ fi
 # request. The stow step above has already linked the script into ~/.local/bin.
 # A dry run passes its flag on, and --delete never builds anything.
 if [[ "$VOICE" == 1 && "$MODE" == --dry-run ]]; then
-    "$DOTFILES/shared/voice-tts/.local/bin/voice-tts-setup" --dry-run
+    "$DOTFILES/shared/tts/.local/bin/tts-setup" --dry-run
 elif [[ "$VOICE" == 1 && "$MODE" != --delete ]]; then
-    "$DOTFILES/shared/voice-tts/.local/bin/voice-tts-setup" \
-        || echo "  ! voice-tts-setup failed"
+    "$DOTFILES/shared/tts/.local/bin/tts-setup" \
+        || echo "  ! tts-setup failed"
 elif [[ "$MODE" != --delete ]]; then
     if [[ -x "$HOME/.local/share/voice-tts/venv/bin/python" \
           && -f "$HOME/.local/share/voice-tts/models/kokoro-v1.0.onnx" ]]; then
         echo "  ✓ voice-tts venv and models present (--voice re-checks them)"
     else
-        echo "  ! voice-tts service not set up — run ./bootstrap.sh --voice (or voice-tts-setup)"
+        echo "  ! voice-tts service not set up — run ./bootstrap.sh --voice (or tts-setup)"
     fi
 fi
 
@@ -312,7 +312,7 @@ if command -v systemctl >/dev/null && [[ -d "$HOME/.config/systemd/user" ]]; the
     # wl-clipboard and a Wayland session; without the session `enable` still
     # works and the unit starts at the next login. voice-tts.service is NOT
     # enabled here: it needs a venv and 338 MB of model weights, which
-    # `./bootstrap.sh --voice` (voice-tts-setup) creates and then enables the
+    # `./bootstrap.sh --voice` (tts-setup) creates and then enables the
     # unit itself (see memory/knowledge/system/harness/voice-local.md).
     if command -v wl-paste >/dev/null && [[ "$SESSION" == "wayland" ]]; then
         systemctl --user enable voice-selection-watch.service >/dev/null 2>&1 \
