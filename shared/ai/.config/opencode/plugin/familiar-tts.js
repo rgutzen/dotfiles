@@ -9,8 +9,14 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
+// tts-reply's runtime directory: `tts`, or the pre-T3b `voice-tts` while only
+// that one is there (the fallback goes in 06_SYSTEM dev/tts T4).
+const run = process.env.XDG_RUNTIME_DIR || "/tmp";
+const runtime = () =>
+  !existsSync(path.join(run, "tts")) && existsSync(path.join(run, "voice-tts"))
+    ? path.join(run, "voice-tts") : path.join(run, "tts");
 const flag = (id) =>
-  path.join(process.env.XDG_RUNTIME_DIR || "/tmp", "voice-tts", "sessions",
+  path.join(runtime(), "sessions",
             `opencode-${String(id).replace(/[^A-Za-z0-9._-]/g, "_")}.on`);
 
 // Run tts-reply, optionally feeding stdin; resolves with its stdout, never rejects.

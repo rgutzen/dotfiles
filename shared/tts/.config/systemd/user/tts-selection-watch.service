@@ -1,5 +1,5 @@
 [Unit]
-Description=voice-tts selection recency — when the primary selection and the clipboard last changed
+Description=tts selection recency — when the primary selection and the clipboard last changed
 Documentation=file:%h/.local/bin/tts-selection-watch
 PartOf=graphical-session.target
 After=graphical-session.target

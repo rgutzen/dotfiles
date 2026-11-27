@@ -1,0 +1,20 @@
+[Unit]
+Description=tts — OpenAI-compatible text-to-speech on the LAN
+Documentation=file:%h/06_SYSTEM/engine/interface/tts/server.py
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/pazras/tts.env
+Environment=TTS_MODELS=%h/.local/share/tts/models
+Environment=TTS_VOICE=af_heart
+ExecStart=%h/.local/share/tts/venv/bin/python %h/06_SYSTEM/engine/interface/tts/server.py serve --host 127.0.0.1 --port 8001
+Restart=always
+RestartSec=3
+# Synthesis is one core, but keep it below the compositor and the agents.
+Nice=5
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=default.target

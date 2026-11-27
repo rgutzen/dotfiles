@@ -1,5 +1,5 @@
 [Unit]
-Description=voice-stt — OpenAI-compatible speech-to-text on the LAN
+Description=stt — OpenAI-compatible speech-to-text on the LAN
 Documentation=file:%h/06_SYSTEM/engine/interface/stt/server.py
 After=network-online.target
 Wants=network-online.target
@@ -15,10 +15,10 @@ StartLimitBurst=5
 
 [Service]
 Type=simple
-EnvironmentFile=%h/.config/pazras/voice-stt.env
-Environment=VOICE_STT_THREADS=16
-Environment=VOICE_STT_MODELS=%h/.local/share/voice-stt/models
-ExecStart=%h/.local/share/voice-stt/venv/bin/python %h/06_SYSTEM/engine/interface/stt/server.py serve --host 0.0.0.0 --port 8000
+EnvironmentFile=%h/.config/pazras/stt.env
+Environment=STT_THREADS=16
+Environment=STT_MODELS=%h/.local/share/stt/models
+ExecStart=%h/.local/share/stt/venv/bin/python %h/06_SYSTEM/engine/interface/stt/server.py serve --host 0.0.0.0 --port 8000
 Restart=always
 RestartSec=3
 # The model is ~1.6 GB resident; keep it out of the way of the compositor.

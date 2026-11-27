@@ -5,7 +5,9 @@
 # must exit 0 within a few milliseconds and without starting python. The work
 # (the /voice command, cancel, reading the transcript, speaking) is
 # `tts-reply claude-hook`. No path here exits non-zero, none blocks a reply.
-dir="${XDG_RUNTIME_DIR:-/tmp}/voice-tts/sessions"
+run="${XDG_RUNTIME_DIR:-/tmp}"    # tts, or the pre-T3b voice-tts while only it is there (06_SYSTEM dev/tts T4)
+dir="$run/tts/sessions"
+[[ ! -e $run/tts && -e $run/voice-tts ]] && dir="$run/voice-tts/sessions"
 in="$(cat 2>/dev/null)" || exit 0
 
 # Off everywhere and not a /voice command: nothing to do.

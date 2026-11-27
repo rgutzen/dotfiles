@@ -6,7 +6,7 @@
 #   ./bootstrap.sh --dry-run  # show what would be linked, change nothing
 #   ./bootstrap.sh --adopt    # first run on a machine that already has configs
 #   ./bootstrap.sh --delete   # unstow everything
-#   ./bootstrap.sh --voice    # also build the voice-tts venv, download its
+#   ./bootstrap.sh --voice    # also build the tts venv, download its
 #                             # 338 MB of model weights, enable the service
 #                             # (combines with install: ./bootstrap.sh --adopt --voice)
 
@@ -243,7 +243,7 @@ else
     echo "  ✓ voxtype config.toml is voxtype's own"
 fi
 
-# voice-tts needs a venv and 338 MB of model weights, so it is built only on
+# The tts service needs a venv and 338 MB of model weights, so it is built only on
 # request. The stow step above has already linked the script into ~/.local/bin.
 # A dry run passes its flag on, and --delete never builds anything.
 if [[ "$VOICE" == 1 && "$MODE" == --dry-run ]]; then
@@ -252,11 +252,11 @@ elif [[ "$VOICE" == 1 && "$MODE" != --delete ]]; then
     "$DOTFILES/shared/tts/.local/bin/tts-setup" \
         || echo "  ! tts-setup failed"
 elif [[ "$MODE" != --delete ]]; then
-    if [[ -x "$HOME/.local/share/voice-tts/venv/bin/python" \
-          && -f "$HOME/.local/share/voice-tts/models/kokoro-v1.0.onnx" ]]; then
-        echo "  ✓ voice-tts venv and models present (--voice re-checks them)"
+    if [[ -x "$HOME/.local/share/tts/venv/bin/python" \
+          && -f "$HOME/.local/share/tts/models/kokoro-v1.0.onnx" ]]; then
+        echo "  ✓ tts venv and models present (--voice re-checks them)"
     else
-        echo "  ! voice-tts service not set up — run ./bootstrap.sh --voice (or tts-setup)"
+        echo "  ! tts service not set up — run ./bootstrap.sh --voice (or tts-setup)"
     fi
 fi
 
@@ -306,17 +306,17 @@ if command -v systemctl >/dev/null && [[ -d "$HOME/.config/systemd/user" ]]; the
     if [[ -f "$HOME/.inbox-zero/.env" ]]; then
         systemctl --user enable --now inbox-zero.service >/dev/null 2>&1 && echo "  ✓ inbox-zero.service"
     fi
-    # voice-selection-watch.service: records when the primary selection and the
+    # tts-selection-watch.service: records when the primary selection and the
     # clipboard last changed, so `speak-selection` (SUPER+ALT+L) speaks the newer
     # one instead of whichever it happens to prefer. Its only prerequisite is
     # wl-clipboard and a Wayland session; without the session `enable` still
-    # works and the unit starts at the next login. voice-tts.service is NOT
+    # works and the unit starts at the next login. tts.service is NOT
     # enabled here: it needs a venv and 338 MB of model weights, which
     # `./bootstrap.sh --voice` (tts-setup) creates and then enables the
     # unit itself (see memory/knowledge/system/harness/voice-local.md).
     if command -v wl-paste >/dev/null && [[ "$SESSION" == "wayland" ]]; then
-        systemctl --user enable voice-selection-watch.service >/dev/null 2>&1 \
-            && echo "  ✓ voice-selection-watch.service"
+        systemctl --user enable tts-selection-watch.service >/dev/null 2>&1 \
+            && echo "  ✓ tts-selection-watch.service"
     fi
     # pazras-archive-flush.path is deliberately NOT enabled. The flush moves
     # data out of 05_ARCHIVES onto BigFish, where 05_ARCHIVES-EXTERNAL is still
