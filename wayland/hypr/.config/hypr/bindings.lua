@@ -37,6 +37,14 @@ o.bind("SUPER + ALT + W", "herdr work", "xdg-terminal-exec herdr-session work")
 -- voxtype: one hotkey; stt-herdr turns a leading "herdr <verb>" into a command.
 -- stt-record stops any speech first, so the microphone hears the room.
 o.bind("SUPER + SHIFT + L", "Dictate", "stt-record")
+-- Omarchy's two dictation keys call omarchy-dictation, which leaves speech
+-- playing into the microphone; both go through stt-record instead (stt S2b).
+-- The hold keeps Omarchy's ignore_mods: a modifier's mask changes between its
+-- press and release.
+o.rebind("ALT + SPACE", "Toggle dictation", "stt-record toggle")
+hl.unbind("ALT + Alt_R")
+o.bind_hold("ALT + Alt_R", "Start dictation (push-to-talk)", "stt-record start",
+  "Stop dictation (push-to-talk)", "stt-record stop", { ignore_mods = true })
 
 -- speech out: speak the selection, same key stops playback (voice-out V2).
 o.rebind("SUPER + ALT + L", "Speak selection", "speak-selection")
