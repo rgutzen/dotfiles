@@ -2,7 +2,13 @@
   "mcpServers": {
     "familiar-mcp": {
       "command": "familiar",
-      "args": ["context", "mcp"]
+      "args": [
+        "context",
+        "mcp"
+      ]
     }
+  },
+  "settings": {
+    "mcpFooterStatus": "off"
   }
 }
