@@ -42,10 +42,25 @@ die() {
     exit 1
 }
 
+# The workspace of the calling pane. `tab create` without --workspace opens the
+# tab in the ACTIVE workspace, which is not the caller's when the user has
+# switched away; so the tab is always pinned to the parent's workspace.
+own_workspace() {
+    local json
+    if [[ -n ${HERDR_PANE_ID:-} ]]; then
+        json=$("$herdr_bin" pane get "$HERDR_PANE_ID" 2>/dev/null || true)
+    else
+        json=$cur
+    fi
+    jq -r '.result.pane.workspace_id // empty' <<<"$json" 2>/dev/null || true
+}
+
 new_tab() { # <label> <command...>
-    local label=$1 pane
+    local label=$1 pane ws ws_args=()
     shift
-    pane=$("$herdr_bin" tab create --label "$label" --cwd "$cwd" --focus |
+    ws=$(own_workspace)
+    [[ -z $ws ]] || ws_args=(--workspace "$ws")
+    pane=$("$herdr_bin" tab create "${ws_args[@]}" --label "$label" --cwd "$cwd" --focus |
         jq -r '.result.root_pane.pane_id // empty')
     [[ -n $pane ]] || die "tab create returned no pane id"
     # The pty buffers this until the shell is ready, so no sleep is needed.
