@@ -3,13 +3,13 @@
 
 -- Omarchy's monitor-scaling tool rewrites omarchy_gdk_scale/omarchy_monitor_scale
 -- when scaling the focused monitor; keep them as the internal's scale.
-local omarchy_gdk_scale = 2
+local omarchy_gdk_scale = 1
 local omarchy_monitor_scale = 1.6
 
 hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 
 -- Internal laptop panel: bottom (0,0), scale 1.6 → 2880x1800 px = 1800x1125 logical.
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = omarchy_monitor_scale })
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1.6 })
 
 -- External BenQ GW2780: above the internal, horizontally centered, scale 1.
 -- 1920x1080 px @1.0 = 1920x1080 logical; centered over 1800-wide panel → x = (1800-1920)/2 = -60;
