@@ -48,3 +48,8 @@ pi() {
 claude()   { familiar boundaries sandbox run -- claude "$@"; }
 opencode() { familiar boundaries sandbox run -- opencode "$@"; }
 hermes()   { familiar boundaries sandbox run -- hermes "$@"; }
+
+# TextFold's library (its reader, the Brave button's captures, highlights) inside a
+# backed-up territory rather than ~/.local/share/textfold. `textfold capture install`
+# bakes the value into the browser's launcher, so set it before running that.
+export TEXTFOLD_DATA="$HOME/04_RESOURCES/TextFold"

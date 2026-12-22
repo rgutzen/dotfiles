@@ -1,11 +1,17 @@
 {
   "theme": "omarchy-system",
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.11.0",
   "packages": [
     "npm:@gotgenes/pi-permission-system",
-    "npm:pi-claude-bridge",
+    {
+      "source": "npm:pi-claude-bridge",
+      "extensions": [
+        "+src/index.ts"
+      ]
+    },
     "npm:pi-web-access",
-    "npm:pi-mcp-adapter"
+    "npm:pi-mcp-adapter",
+    "~/04_RESOURCES/Software/textfold/plugins/pi-textfold"
   ],
   "defaultProvider": "claude-bridge",
   "defaultModel": "claude-opus-5-5",
@@ -13,39 +19,50 @@
     "enabled": false
   },
   "extensions": [
-    "-builtin:mcp"
+    "-builtin:mcp",
+    "-builtin:codemode"
   ],
-  "skills": ["-skills/omarchy-app"],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "41.0.0",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
-    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "5.4.0"
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "53.0.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1"
   },
   "enabledModels": [
     "claude-bridge/claude-haiku-5-5",
     "claude-bridge/claude-opus-5-5",
     "claude-bridge/claude-sonnet-5-5",
+    "familiar/pi-web-access-fetch-answer",
+    "familiar/pi-web-access-query-rewrite",
+    "familiar/pi-web-access-summary",
     "mistral-teres/codestral-2508",
     "mistral-teres/deepseek-v4-1-flash-1017",
     "mistral-teres/ministral-14b-2512",
     "mistral-teres/ministral-3b-2512",
     "mistral-teres/ministral-8b-2512",
     "mistral-teres/mistral-large-4",
-    "mistral-teres/mistral-medium-3-5",
+    "mistral-teres/mistral-medium-2604",
     "mistral-teres/mistral-small-2603",
     "mistral-teres/zai-glm-5-3",
     "mistral-teres/zai-glm-5-3-flash",
-    "mistral/codestral-2508",
-    "mistral/deepseek-v4-1-flash-1017",
-    "mistral/ministral-14b-2512",
-    "mistral/ministral-3b-2512",
-    "mistral/ministral-8b-2512",
-    "mistral/mistral-large-4",
-    "mistral/mistral-medium-3-5",
-    "mistral/mistral-small-2603",
-    "mistral/zai-glm-5-3",
-    "mistral/zai-glm-5-3-flash",
     "ollama/qwen3:30b-a3b-thinking-2507-q4_K_M",
-    "ollama/qwen3:4b-instruct-2507-q4_K_M"
-  ]
+    "ollama/qwen3:4b-instruct-2507-q4_K_M",
+    "mistral-teres/zai-glm-5-4",
+    "mistral-teres/codestral-latest",
+    "ollama/qwen2.5-coder:14b",
+    "mistral-teres/magistral-medium-latest",
+    "mistral-teres/ministral-14b-latest",
+    "mistral-teres/ministral-3b-latest",
+    "mistral-teres/ministral-8b-latest",
+    "mistral-teres/mistral-large-2512",
+    "mistral-teres/mistral-large-latest",
+    "mistral-teres/mistral-medium-latest",
+    "mistral-teres/mistral-small-latest",
+    "mistral-teres/voxtral-small-2507",
+    "mistral-teres/voxtral-small-latest",
+    "claude-bridge/claude-fable-5-2"
+  ],
+  "skills": [
+    "-skills/omarchy-app/SKILL.md"
+  ],
+  "hideThinkingBlock": true
 }
