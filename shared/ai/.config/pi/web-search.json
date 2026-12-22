@@ -25,8 +25,8 @@
     ]
   },
   "fetch": {
-    "answerProvider": "claude-bridge",
-    "answerModel": "claude-haiku-5-5"
+    "answerProvider": "familiar",
+    "answerModel": "pi-web-access-fetch-answer"
   },
   "tools": {
     "sourceCheck": {
@@ -50,7 +50,7 @@
   "pdf": {
     "enabled": false
   },
-  "summaryModel": "claude-bridge/claude-haiku-5-5",
-  "queryRewriteModel": "mistral/ministral-8b-2512",
+  "summaryModel": "familiar/pi-web-access-summary",
+  "queryRewriteModel": "familiar/pi-web-access-query-rewrite",
   "proxy": "http://127.0.0.1:18081"
 }
