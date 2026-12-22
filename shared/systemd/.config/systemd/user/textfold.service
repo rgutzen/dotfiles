@@ -1,0 +1,22 @@
+# TextFold's reader, always on, so the Brave button opens the folded page at once.
+# Without a running server the button still stores the page, but no reader opens
+# and its levels wait. The keys file is sourced because the reader folds through
+# pi, and pi's Mistral provider (the levels model) needs a key that lives only in
+# the interactive shell's ~/.config/bash/local.sh (see dev/nightly PLAN, cause 2).
+#   systemctl --user daemon-reload && systemctl --user enable --now textfold.service
+
+[Unit]
+Description=TextFold reader on http://localhost:3017 (folds pages from the Brave button)
+OnFailure=notify@%n.service
+
+[Service]
+Type=simple
+Environment=PATH=%h/.local/share/mise/shims:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=TEXTFOLD_DATA=%h/04_RESOURCES/TextFold
+ExecStart=/bin/bash -c 'source "$HOME/.config/bash/local.sh" 2>/dev/null; exec textfold serve'
+Restart=on-failure
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=default.target
