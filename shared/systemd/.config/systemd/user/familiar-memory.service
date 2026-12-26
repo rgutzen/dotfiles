@@ -13,6 +13,8 @@ OnFailure=notify@%n.service
 [Service]
 Type=oneshot
 Environment=PATH=%h/.miniforge3/bin:%h/.local/share/mise/shims:%h/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=%h/06_SYSTEM/engine/familiar consolidation run --with-jev
+ExecStartPre=/usr/bin/mkdir -p %t/familiar
+ExecStart=/usr/bin/flock %t/familiar/heavy.lock %h/06_SYSTEM/engine/familiar consolidation run --with-jev
 Nice=10
 IOSchedulingClass=idle
+CPUQuota=400%

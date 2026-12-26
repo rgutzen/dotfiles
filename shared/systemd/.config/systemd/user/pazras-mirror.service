@@ -12,7 +12,9 @@ OnFailure=notify@%n.service
 [Service]
 Type=oneshot
 Environment=PATH=%h/.miniforge3/bin:%h/.local/share/mise/shims:%h/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=%h/06_SYSTEM/engine/backup/mirror.sh
+ExecStartPre=/usr/bin/mkdir -p %t/familiar
+ExecStart=/usr/bin/flock %t/familiar/heavy.lock %h/06_SYSTEM/engine/backup/mirror.sh
 Nice=19
 IOSchedulingClass=idle
-TimeoutStartSec=12h
+CPUQuota=400%
+TimeoutStartSec=12h 2h
