@@ -98,7 +98,7 @@ hooks:
   - command: ~/06_SYSTEM/engine/familiar context hermes-session
     timeout: 5
   pre_tool_call:
-  - command: /home/rg/06_SYSTEM/engine/boundaries/guard.py
+  - command: ~/06_SYSTEM/engine/boundaries/guard.py
     timeout: 5
     fail_closed: true
 hooks_auto_accept: true
