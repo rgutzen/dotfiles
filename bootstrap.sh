@@ -298,14 +298,9 @@ if command -v systemctl >/dev/null && [[ -d "$HOME/.config/systemd/user" ]]; the
     else
         echo "  ! $PAZRAS_CONFIG not found — skipping (is 06_SYSTEM checked out?)"
     fi
-    # inbox-zero.service: not a timer, just a boot-time `docker compose up -d`
-    # (containers already carry restart: always, so this mainly matters after
-    # a full reboot). Only enable it if ~/.inbox-zero/.env exists — the compose
-    # stack fails fast without real secrets, and .env is deliberately never
-    # created by this script (see .env.example in the inbox-zero package).
-    if [[ -f "$HOME/.inbox-zero/.env" ]]; then
-        systemctl --user enable --now inbox-zero.service >/dev/null 2>&1 && echo "  ✓ inbox-zero.service"
-    fi
+    # inbox-zero.service: stowed, never enabled here (user, 2026-12-27). It is
+    # opt-in: `systemctl --user enable --now inbox-zero.service` turns it on,
+    # and this script leaves that choice alone in both directions.
     # tts-selection-watch.service: records when the primary selection and the
     # clipboard last changed, so `speak-selection` (SUPER+ALT+L) speaks the newer
     # one instead of whichever it happens to prefer. Its only prerequisite is

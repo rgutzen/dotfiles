@@ -37,9 +37,8 @@ public. It's a plain file on the machine, created once via `cp
    - `MICROSOFT_CLIENT_ID` / `MICROSOFT_CLIENT_SECRET` — from a fresh Entra
      ID app registration (below). Client secrets are deployment-specific and
      can't be copied from another machine.
-3. `./bootstrap.sh` — symlinks `docker-compose.yml`/`.env.example` in and
-   enables `inbox-zero.service` (only if `~/.inbox-zero/.env` already
-   exists — see below).
+3. `./bootstrap.sh` — symlinks `docker-compose.yml`/`.env.example` in. It
+   does not enable `inbox-zero.service`; that is opt-in (see Autostart).
 
 ### Microsoft Entra ID app registration
 
@@ -87,7 +86,11 @@ crashes `web` at boot with a zod validation error.
 
 ## Autostart
 
-`inbox-zero.service` (in `shared/systemd/`) runs `docker compose up -d` at
+Opt-in: `bootstrap.sh` stows `inbox-zero.service` but never enables it.
+Turn it on with `systemctl --user enable --now inbox-zero.service`, off with
+`systemctl --user disable --now inbox-zero.service`.
+
+Once enabled, `inbox-zero.service` (in `shared/systemd/`) runs `docker compose up -d` at
 login via `WantedBy=default.target`; lingering is enabled for this user, so
 it also starts on boot without an interactive login. Containers already
 carry `restart: always`, so this mainly matters for a full reboot where
