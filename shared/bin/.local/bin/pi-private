@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# pi under the personal profile, `private` in 06_SYSTEM's profiles.yaml.
+#
+# It exists so a launcher built as pi-$PI_PROFILE names a real command for
+# every profile (the pair skill; the `pi` function in 40-ai.sh when a
+# .pi-profile says `private`). It is not a pi-profile symlink: that would point
+# Claude at ~/.claude-private, and the personal login is ~/.claude.
+#
+# CLAUDE_CONFIG_DIR is unset because a session opened under another profile's
+# folder passes its login directory on, and a claude-bridge child would then
+# bill that account (06_SYSTEM agent-profiles.md, trap 4).
+set -euo pipefail
+unset CLAUDE_CONFIG_DIR PI_PROFILE_KEYS PI_PROFILE_PINNED
+export PI_PROFILE=private
+# Every start goes through the sandbox launcher, as in pi-profile.
+if [[ "${FAMILIAR_SANDBOX:-}" != 1 ]] && command -v familiar >/dev/null 2>&1; then
+    exec familiar boundaries sandbox run -- pi "$@"
+fi
+exec pi "$@"
