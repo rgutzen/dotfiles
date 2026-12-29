@@ -1,5 +1,5 @@
 # tinty configuration — Thrifted Rug (base24)
-# Source of truth: ~/02_AREAS/B_Tech/dotfiles/shared/theme/tinty/config.toml
+# Source of truth: ~/02_AREAS/tech/dotfiles/shared/theme/tinty/config.toml
 # Symlinked to:    ~/.config/tinted-theming/tinty/config.toml
 #
 # NOTE ON CUSTOM SCHEMES:
@@ -16,7 +16,7 @@ default-scheme = "base24-thrifted-rug"
 # Use our own schemes dir as the source, so custom schemes are first-class
 # and survive `tinty update` (which re-pulls the official schemes repo).
 [schemes]
-path = "~/02_AREAS/B_Tech/dotfiles/shared/theme/schemes"
+path = "~/02_AREAS/tech/dotfiles/shared/theme/schemes"
 
 # --- terminal ------------------------------------------------------------
 # tinted-shell ships 196 base24 themes and sets colours via OSC escape

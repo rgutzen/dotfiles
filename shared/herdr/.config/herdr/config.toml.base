@@ -186,7 +186,7 @@ rows = [
 
 [worktrees]
 # Same directory the rest of the tree uses for checkouts.
-directory = "~/02_AREAS/B_Tech/worktrees"
+directory = "~/02_AREAS/tech/worktrees"
 
 [session]
 # Pi reports its own conversation id through the integration, so a server

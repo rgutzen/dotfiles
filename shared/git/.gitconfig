@@ -3,7 +3,20 @@
 	# Every `git init` and `git clone` copies the push gate's hook from here.
 	# Outside the stow packages on purpose: git copies a symlink as a symlink,
 	# and a stowed link is relative, so it would dangle inside .git/hooks/.
-	templateDir = ~/02_AREAS/B_Tech/dotfiles/git-template
+	templateDir = ~/02_AREAS/tech/dotfiles/git-template
 
 [include]
 	path = ~/.config/git/local
+# Repositories from outside are untrusted input (06_SYSTEM, 2026-12-28).
+# safe.bareRepository: git ignores a bare repository it would only discover
+#   implicitly, so a clone cannot carry one (with its own config) into a
+#   directory where a command later runs. Measured: a planted core.sshCommand
+#   in such a clone ran on `git ls-remote` with the default `all`.
+# transfer.fsckObjects: fetch and receive check every object, including the
+#   .gitmodules checks behind several submodule fixes. A repository with old
+#   malformed objects then fails to clone; allow it per repository with
+#   fetch.fsck.<msg-id> = ignore, never globally.
+[safe]
+	bareRepository = explicit
+[transfer]
+	fsckObjects = true

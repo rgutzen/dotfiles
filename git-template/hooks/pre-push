@@ -10,8 +10,8 @@ if [[ -x "$LOCAL" ]] && [[ "$(readlink -f "$LOCAL")" != "$(readlink -f "$0")" ]]
     printf "%s\n" "$refs" | "$LOCAL" "$@" || exit $?
 fi
 
-if [[ -x "$REPO_TREE/engine/checks/pre-push" ]]; then
+if [[ "${FAMILIAR_SANDBOX:-}" == 1 && -x "$REPO_TREE/engine/checks/pre-push" ]]; then
     printf "%s\n" "$refs" | "$REPO_TREE/engine/checks/pre-push" "$@"
     exit $?
 fi
-python3 "$HOME"/06_SYSTEM/engine/checks/push_gate.py --tree "$REPO_TREE" --url "${2:-}" <<<"$refs"
+python3 /home/rg/06_SYSTEM/engine/checks/push_gate.py --tree "$REPO_TREE" --url "${2:-}" <<<"$refs"

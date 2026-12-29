@@ -88,7 +88,7 @@ something that fights the distro on each update.
 
 ## Provenance
 
-Replaces `02_AREAS/B_Tech/config_files/color_themes/thrifted-rug/`, where the
+Replaces `02_AREAS/tech/config_files/color_themes/thrifted-rug/`, where the
 palette lived in a README as prose and `#1a1614` was duplicated **22 times
 across 6 files**. Colours are unchanged; five were derived to fill base24 slots
 the original palette lacked (`base06`, `base07`, `base10`, `base11`, `base12`).

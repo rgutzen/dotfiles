@@ -36,7 +36,7 @@
 #
 # New profile: export <KEY>_<PROFILE> keys in
 # ~/.config/bash/local.sh, then
-#   ln -s pi-profile ~/02_AREAS/B_Tech/dotfiles/shared/bin/.local/bin/pi-<profile>
+#   ln -s pi-profile ~/02_AREAS/tech/dotfiles/shared/bin/.local/bin/pi-<profile>
 # A subscription provider (Claude) needs no key at all: sign it in with
 # `pi-<profile> login`.
 set -euo pipefail

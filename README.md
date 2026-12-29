@@ -12,8 +12,8 @@ whether the machine already has configs of its own.
 
 ```bash
 sudo pacman -S stow          # Arch/Omarchy   (Debian/Ubuntu: sudo apt install stow)
-git clone git@github.com:rgutzen/dotfiles ~/02_AREAS/B_Tech/dotfiles
-cd ~/02_AREAS/B_Tech/dotfiles
+git clone git@github.com:rgutzen/dotfiles ~/02_AREAS/tech/dotfiles
+cd ~/02_AREAS/tech/dotfiles
 
 ./bootstrap.sh --dry-run     # 1. see what would be linked, change nothing
 ./bootstrap.sh               # 2. link it

@@ -1,4 +1,4 @@
-# tts defaults, stowed from 02_AREAS/B_Tech/dotfiles/shared/tts/
+# tts defaults, stowed from 02_AREAS/tech/dotfiles/shared/tts/
 # The bearer token lives in ~/.config/pazras/tts.env, never here.
 # Kokoro's speed is a time-stretch of the same waveform: 1.0 reads as recorded,
 # 1.2 is 20% faster and is the default because 1.0 loses attention first.
